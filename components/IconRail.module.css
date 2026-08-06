@@ -1,0 +1,32 @@
+/* Rel ikon 60px (1b) — sidebar 5 item dalam keadaan terkecilkan (PRD §3). */
+
+.rail {
+  width: 60px;
+  flex: none;
+  border-right: 1px solid var(--wf-rule-strong);
+  background: rgba(32, 30, 29, 0.03);
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--wf-ink);
+  border-radius: 2px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--wf-ink-40);
+  border-radius: 2px;
+  display: block;
+}
+
+.iconActive {
+  border-color: var(--wf-accent);
+}

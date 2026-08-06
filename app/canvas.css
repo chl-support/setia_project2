@@ -1,0 +1,19 @@
+/**
+ * Latar kanvas — dari blok <style> file desain.
+ * Broadsheet mengatur warna/tipografi lewat styles/broadsheet.css; di sini hanya
+ * ground kanvas ekspor (#e9e7e4, lebih tua dari kertas #f3f2f2 kartu di atasnya).
+ */
+
+body {
+  margin: 0;
+  background: #e9e7e4;
+  font-family: var(--font-body, "Source Serif 4", Georgia, serif);
+}
+
+a {
+  color: #201e1d;
+}
+
+a:hover {
+  color: #0088b0;
+}

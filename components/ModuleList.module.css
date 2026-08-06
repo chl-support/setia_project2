@@ -1,0 +1,94 @@
+/**
+ * Daftar langkah vertikal 10 modul (1b) — PRD §5.5.0 lapis 3 dan §6:
+ * "bukan tab horizontal — 10 tab terlalu sempit", tiap langkah punya ikon status.
+ */
+
+.panel {
+  width: 236px;
+  flex: none;
+  border-right: 1px solid var(--wf-rule-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  padding: 16px;
+  border-bottom: 1px solid var(--wf-rule-soft);
+}
+
+.site {
+  font: 600 15px/1.2 var(--font-heading, serif);
+}
+
+.meta {
+  margin-top: 4px;
+  font: 400 11.5px/1.4 var(--font-body, serif);
+  color: var(--wf-ink-60);
+}
+
+.progressLabels {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font: 400 11px/1 var(--font-body, serif);
+  color: var(--wf-ink-55);
+}
+
+.progressTrack {
+  margin-top: 5px;
+  height: 5px;
+}
+
+.list {
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 16px;
+  border-left: 3px solid transparent;
+}
+
+/* ikon status: ⚪ belum · 🔵 diproses · ✅ selesai · ⚠️ perlu verifikasi */
+.dot {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+  border-radius: 50%;
+  border-width: 1.5px;
+  border-style: solid;
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font: 600 12.5px/1.3 var(--font-body, serif);
+}
+
+.sub {
+  margin-top: 2px;
+  font: 400 10.5px/1.3 var(--font-body, serif);
+  color: var(--wf-ink-50);
+}
+
+.score {
+  font: 600 11px/1.4 var(--font-body, serif);
+  color: var(--wf-ink-55);
+}
+
+.summary {
+  margin: 8px 16px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--wf-rule-soft);
+  font: 600 12.5px/1.3 var(--font-body, serif);
+  color: var(--wf-accent);
+  text-decoration: none;
+  display: block;
+}

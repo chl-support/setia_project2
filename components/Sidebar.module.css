@@ -1,0 +1,83 @@
+/* Sidebar penuh (1a) — 5 item, dikunci oleh PRD §4. */
+
+.sidebar {
+  width: 212px;
+  flex: none;
+  border-right: 1px solid var(--wf-rule-strong);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: rgba(32, 30, 29, 0.03);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.mark {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--wf-ink);
+  border-radius: 2px;
+}
+
+.name {
+  font: 600 15px/1 var(--font-heading, serif);
+}
+
+.collapse {
+  margin-left: auto;
+  font: 400 14px/1 system-ui, sans-serif;
+  color: var(--wf-ink-40);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-left: 3px solid transparent;
+  font: 400 14px/1 var(--font-body, serif);
+  color: var(--wf-ink-72);
+  text-decoration: none;
+}
+
+.item:hover {
+  color: var(--wf-ink);
+  background: rgba(32, 30, 29, 0.04);
+}
+
+.itemActive,
+.itemActive:hover {
+  background: rgba(0, 136, 176, 0.1);
+  border-left-color: var(--wf-accent);
+  font-weight: 600;
+  color: var(--wf-ink);
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid rgba(32, 30, 29, 0.45);
+  border-radius: 2px;
+}
+
+.itemActive .icon {
+  border-color: var(--wf-ink);
+}
+
+.foot {
+  margin-top: auto;
+  padding: 0 18px;
+  font: 400 11px/1.5 system-ui, sans-serif;
+  color: rgba(32, 30, 29, 0.38);
+}
