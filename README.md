@@ -47,12 +47,13 @@ strip is the design canvas's own chrome, not product UI.
 | Option | Route | Screen |
 | --- | --- | --- |
 | 1a | `/` | Dashboard — 4 menu cards + Proyek Aktif + Aktivitas (PRD §5.1) |
-| 1b | `/analisa-lokasi` | Analisa Lokasi, PRD pattern: map left + results panel right |
+| 1b | `/analisa-lokasi` | Analisa Lokasi — **live workspace**, data can be edited (see below) |
 | 1c | `/analisa-lokasi/meja-kerja` | Dense workbench: numbered M1–M10 rail, Panel Asumsi + KPR |
 | 1d | `/analisa-lokasi/dosir` | Feasibility dossier for management (PRD §5.5.11) |
 
 `1b`, `1c` and `1d` are three competing designs for the same Analisa Lokasi
-screen — they are alternatives to choose between, not a flow.
+screen — alternatives to choose between, not a flow. `1b` is the one that has
+been taken live; `1c` and `1d` remain frozen wireframes for comparison.
 
 **The rest of the app** — added so every menu leads somewhere. No wireframes
 exist for these, so they follow the PRD and reuse the same wireframe language.
@@ -79,8 +80,8 @@ exist for these, so they follow the PRD and reuse the same wireframe language.
 
 ## Fidelity
 
-The four wireframe screens are locked to the prototype. Rendered side by side
-with it in Chromium at 1280px, all four are **pixel-identical** — 0 differing pixels, and every text run matches on
+1a, 1c and 1d are locked to the prototype. Rendered side by side with it in
+Chromium at 1280px, all three are **pixel-identical** — 0 differing pixels, and every text run matches on
 position, size, weight and colour. Two notes on reproducing that measurement:
 
 - The prototype needs React 18 UMD and Babel from unpkg, which the sandbox
@@ -90,6 +91,36 @@ position, size, weight and colour. Two notes on reproducing that measurement:
   ~0.4% of pixels differing on glyph edges even when the layout is identical.
   Match the fractional offset before diffing.
 
+## The Analisa Lokasi workspace
+
+`/analisa-lokasi` is no longer a static wireframe — it is a working dashboard.
+All ten modules follow the uniform per-module pattern in PRD §5.5.1, and each
+one can be filled in:
+
+- **Navigate** — click any module in the left rail; the progress bar recounts
+- **Score** — set 1–5 and write the one-sentence reason
+- **Findings table** — edit any cell, add rows, delete rows; every row carries a
+  source and a confidence level, as PRD §9 requires
+- **Map** — rings come from the module's radius (editable) and pins from the
+  findings; clicking a row highlights its pin, which is what the wireframe
+  caption promised. Layers toggle
+- **Notes and status** — free text, plus "Tandai Selesai"
+- **Export** — the whole workspace as JSON, or one module as CSV
+
+Modules with no geography (M5, M8, M9, M10) hide the map and give the panel the
+full width instead of showing an empty one.
+
+### Where the data lives
+
+In `localStorage`, under `harmoni.analisa-lokasi`. That means edits survive
+reloads with **no backend and no environment variables** — but they belong to
+one browser and are not shared with anyone. Export/Import JSON exists so a
+workspace can still be moved or handed over.
+
+`lib/store.tsx` is the only file that knows this. Swapping to the Neon Postgres
+of PRD §8 means replacing its `muat` and `simpan` with API calls; no component
+changes.
+
 ## What works, and what doesn't
 
 Every menu item and card navigates, and every internal link resolves — that is
@@ -97,8 +128,9 @@ checked by crawling all nine routes. Form fields accept input, the Knowledge
 project dropdowns select, and the Studio Gambar slide-count and ratio controls
 genuinely change the result cards.
 
-Nothing **persists or calls a service**, because no backend exists yet. Each
-screen states its own limit in a dashed box rather than hiding it. In short:
+Analisa Lokasi persists (in the browser — see above). Everywhere else, nothing
+persists or calls a service, because no backend exists yet. Each screen states
+its own limit in a dashed box rather than hiding it. In short:
 
 - Chat sends nothing — needs `OPENAI_API_KEY` and a chat endpoint (PRD §8)
 - Upload, delete and RAG answers are inert — need `BLOB_READ_WRITE_TOKEN` and
@@ -106,9 +138,11 @@ screen states its own limit in a dashed box rather than hiding it. In short:
 - Generate does not call an image model — needs `gpt-image-1`
 - Save on Form Tapak Baru writes nowhere — needs the `projects` table in Neon
   Postgres, with PostGIS for the site point
-- Clicking a competitor row does not flash its pin on the map (1b), and the
-  Panel Asumsi sliders do not recompute the KPR figure (1c) — PRD §M8 calls that
-  the one module needing a real calculator
+- Analisa Lokasi edits stay in one browser — shared data needs `DATABASE_URL`
+- "Analisa Ulang" does not exist yet: nothing re-runs an analysis, because that
+  is the AI call
+- The Panel Asumsi sliders in 1c still do not recompute the KPR figure — PRD §M8
+  calls that the one module needing a real calculator
 
 The maps are schematic SVG, not real geography — no map provider is chosen yet
 (PRD §8) and no Western District coordinates were supplied. `SchematicMap` takes

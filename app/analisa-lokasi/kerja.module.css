@@ -1,0 +1,173 @@
+/* Tambahan untuk ruang kerja Analisa Lokasi yang interaktif. */
+
+/* — item modul yang bisa diklik; bentuknya mengikuti daftar langkah wireframe — */
+.navItem {
+  width: 100%;
+  text-align: left;
+  /* tombol bawaan browser membawa border sendiri — hanya border kiri yang
+     dipakai daftar langkah, sisanya harus dimatikan */
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navItem:hover {
+  background: rgba(32, 30, 29, 0.04);
+}
+
+.navAktif {
+  background: rgba(0, 136, 176, 0.1);
+}
+
+.navAktif:hover {
+  background: rgba(0, 136, 176, 0.14);
+}
+
+/* — sel tabel yang bisa diketik: terlihat seperti teks biasa sampai disentuh — */
+.sel {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+.sel:hover {
+  border-color: rgba(32, 30, 29, 0.2);
+}
+
+.sel:focus {
+  outline: none;
+  border-color: var(--wf-accent);
+  background: #fff;
+}
+
+.selPilih {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* — baris temuan yang bisa dipilih untuk menyorot titiknya di peta — */
+.baris {
+  cursor: pointer;
+}
+
+.barisSorot {
+  background: rgba(214, 0, 108, 0.06);
+  box-shadow: inset 3px 0 0 var(--wf-accent-2);
+}
+
+.hapusBaris {
+  border: 0;
+  background: transparent;
+  color: var(--wf-ink-40);
+  cursor: pointer;
+  font: 400 13px/1 system-ui, sans-serif;
+  padding: 0 2px;
+}
+
+.hapusBaris:hover {
+  color: var(--wf-accent-2);
+}
+
+.tabelKaki {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+/* panel bisa sempit — tombolnya jangan ikut menyusut sampai patah baris */
+.tabelKaki > :first-child {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* — saklar layer di atas peta — */
+.layerBaris {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.layerBaris input {
+  margin: 0;
+  accent-color: var(--wf-accent);
+}
+
+/* — kartu skor dengan penilaian 1–5 yang bisa diubah — */
+.skorPilih {
+  display: flex;
+  gap: 4px;
+}
+
+.skorTombol {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(32, 30, 29, 0.28);
+  background: #fff;
+  font: 600 12px/1 var(--font-body, serif);
+  color: var(--wf-ink-70);
+  cursor: pointer;
+}
+
+.skorTombolAktif {
+  border-color: var(--wf-accent);
+  background: var(--wf-accent);
+  color: #fff;
+}
+
+.alasan {
+  margin-top: 8px;
+}
+
+/* — batang alat ruang kerja: simpan, ekspor, impor, ulang — */
+.alat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 22px;
+  border-bottom: 1px solid var(--wf-rule-soft);
+  background: rgba(32, 30, 29, 0.02);
+}
+
+.status {
+  font: 400 11px/1.4 system-ui, sans-serif;
+  color: var(--wf-ink-55);
+}
+
+.statusOk {
+  color: var(--wf-accent);
+}
+
+.tumbuh {
+  margin-left: auto;
+}
+
+.berkas {
+  display: none;
+}
+
+/* — kartu skor: penilaian di kiri, alasan mengisi sisa lebar — */
+.skorIsi {
+  flex: 1;
+  min-width: 0;
+}
+
+/* — tabel temuan bisa lebih lebar dari panel; digulir di dalam kotaknya
+     sendiri supaya halaman tidak ikut bergeser — */
+.tabelGulir {
+  overflow-x: auto;
+}
+
+.tabelIsi {
+  min-width: 520px;
+}

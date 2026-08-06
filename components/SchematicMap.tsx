@@ -36,13 +36,34 @@ type Props = {
   height: number;
   /** Cincin radius analisa, sebagai fraksi dari sisi terpendek. */
   rings?: number[];
-  /** Berapa pin kompetitor yang digambar; semua bila tidak diisi. */
+  /** Berapa pin bawaan yang digambar; semua bila tidak diisi. */
   pins?: number;
   /** Tulisan "Tapak" di samping penanda tapak. */
   label?: boolean;
+  /**
+   * Titik hasil analisa sebagai fraksi [x, y]. Bila diisi, menggantikan pin
+   * bawaan — dipakai halaman Analisa Lokasi supaya peta memetakan temuan
+   * sungguhan, bukan hiasan (PRD §3).
+   */
+  titik?: [number, number][];
+  /** Indeks titik yang sedang disorot dari tabel temuan. */
+  sorot?: number | null;
+  /** Sembunyikan semua titik — dipakai saklar layer. */
+  sembunyikanTitik?: boolean;
+  onPilihTitik?: (i: number) => void;
 };
 
-export default function SchematicMap({ width: w, height: h, rings = [1], pins, label = true }: Props) {
+export default function SchematicMap({
+  width: w,
+  height: h,
+  rings = [1],
+  pins,
+  label = true,
+  titik,
+  sorot = null,
+  sembunyikanTitik = false,
+  onPilihTitik,
+}: Props) {
   const cx = w * 0.46;
   const cy = h * 0.5;
   const s = w / 640;
@@ -99,17 +120,23 @@ export default function SchematicMap({ width: w, height: h, rings = [1], pins, l
         />
       ))}
 
-      {PINS.slice(0, pins ?? PINS.length).map((p, i) => (
-        <circle
-          key={`p${i}`}
-          cx={p[0] * w}
-          cy={p[1] * h}
-          r={4.5}
-          fill="#f3f2f2"
-          stroke="#201e1d"
-          strokeWidth={1.5}
-        />
-      ))}
+      {!sembunyikanTitik &&
+        (titik ?? PINS.slice(0, pins ?? PINS.length)).map((p, i) => {
+          const disorot = titik != null && i === sorot;
+          return (
+            <circle
+              key={`p${i}`}
+              cx={p[0] * w}
+              cy={p[1] * h}
+              r={disorot ? 8 : 4.5}
+              fill={disorot ? "rgba(214,0,108,.2)" : "#f3f2f2"}
+              stroke={disorot ? "#d6006c" : "#201e1d"}
+              strokeWidth={disorot ? 2.5 : 1.5}
+              style={onPilihTitik ? { cursor: "pointer" } : undefined}
+              onClick={onPilihTitik ? () => onPilihTitik(i) : undefined}
+            />
+          );
+        })}
 
       {/* penanda tapak */}
       <rect
