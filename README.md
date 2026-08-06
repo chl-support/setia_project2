@@ -77,6 +77,40 @@ position, size, weight and colour. Two notes on reproducing that measurement:
   ~0.4% of pixels differing on glyph edges even when the layout is identical.
   Match the fractional offset before diffing.
 
+## Layanan eksternal (PRD §8)
+
+Tiga layanan yang dipakai produk ini, beserta environment variable-nya:
+
+| Layanan | Variable | Dipakai untuk |
+| --- | --- | --- |
+| Neon Postgres | `DATABASE_URL` | Data tapak, modul, temuan, asumsi, metadata dokumen |
+| Vercel Blob | `BLOB_READ_WRITE_TOKEN` | File yang diupload (PRD §7: DB hanya simpan alamatnya) |
+| OpenAI | `OPENAI_API_KEY` | `gpt-4o`, `text-embedding-3-small`, `gpt-image-1` |
+
+### Cek koneksi
+
+Ketiganya diuji **langsung ke layanannya**, bukan sekadar dicek ada atau
+tidaknya variable:
+
+- `/status` — tampilan browser
+- `/api/health` — JSON; balas `200` kalau semua jalan, `503` kalau ada yang belum
+
+Tidak ada nilai rahasia yang ikut terkirim di respons — hanya nama variable dan
+status koneksinya.
+
+### Menyiapkan database
+
+PRD §8 meminta ekstensi PostGIS supaya jarak dan radius (M1, M6, M7) dihitung di
+sisi database. Skema inti dan ekstensinya ada di `db/schema.sql`:
+
+```bash
+npx vercel env pull .env.local
+node --env-file=.env.local scripts/setup-db.mjs
+```
+
+Idempotent — aman dijalankan ulang. Setelah itu `/status` akan melaporkan
+PostGIS aktif.
+
 ## Not built
 
 Wireframe fidelity was the goal, so the screens are static: sample data, no
