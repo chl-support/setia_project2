@@ -1,0 +1,57 @@
+/* Topbar tipis: judul menu + nama tapak aktif + avatar (PRD §3). */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+  height: 56px;
+  border-bottom: 1px solid var(--wf-rule-strong);
+}
+
+.title {
+  font: 600 14px/1 var(--font-heading, serif);
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(32, 30, 29, 0.2);
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 13px/1 var(--font-body, serif);
+  color: rgba(32, 30, 29, 0.68);
+}
+
+.projectName {
+  font-weight: 600;
+  color: var(--wf-ink);
+}
+
+.caret {
+  font: 400 11px/1 system-ui, sans-serif;
+  color: var(--wf-ink-45);
+}
+
+.user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border: 1px dashed var(--wf-ink-40);
+  border-radius: 50%;
+}
+
+.userName {
+  font: 400 12px/1 var(--font-body, serif);
+  color: var(--wf-ink-60);
+}

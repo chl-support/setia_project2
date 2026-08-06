@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./CanvasFrame.module.css";
 
-/** Keempat opsi wireframe, urut sesuai kanvas desain. */
+/** Keempat opsi wireframe Analisa Lokasi, urut sesuai kanvas desain. */
 export const OPSI = [
   { id: "1a", href: "/", label: "Dashboard — 4 kartu menu + panel Proyek Aktif" },
   {
@@ -23,12 +23,29 @@ export const OPSI = [
 
 export type OpsiId = (typeof OPSI)[number]["id"];
 
+const OPSI_ID = OPSI.map((o) => o.id) as readonly string[];
+
 /**
- * Membingkai satu layar wireframe dengan chrome kanvas desain, dan menyediakan
- * perpindahan antar keempat opsi.
+ * Membingkai satu layar dengan chrome kanvas desain.
+ *
+ * Layar 1a–1d adalah opsi wireframe yang dibandingkan satu sama lain, jadi
+ * deretan penanda di bawah menandai mana yang sedang dilihat. Layar lain
+ * (Chatbot, Knowledge, Studio Gambar, Daftar Proyek, Form Tapak Baru) memakai
+ * bingkai yang sama dengan label sendiri — deretan penanda tetap tampil supaya
+ * jalan kembali ke perbandingan wireframe selalu ada.
  */
-export default function CanvasFrame({ id, children }: { id: OpsiId; children: React.ReactNode }) {
-  const aktif = OPSI.find((o) => o.id === id)!;
+export default function CanvasFrame({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  /** Wajib untuk layar di luar 1a–1d; untuk 1a–1d diambil dari OPSI. */
+  label?: string;
+  children: React.ReactNode;
+}) {
+  const opsi = OPSI.find((o) => o.id === id);
+  const judul = label ?? opsi?.label ?? "";
 
   return (
     <section className={styles.turn}>
@@ -39,7 +56,7 @@ export default function CanvasFrame({ id, children }: { id: OpsiId; children: Re
         </span>
       </div>
 
-      <nav className={styles.switcher} aria-label="Pilih wireframe">
+      <nav className={styles.switcher} aria-label="Pilih wireframe Analisa Lokasi">
         {OPSI.map((o) => (
           <Link
             key={o.id}
@@ -54,18 +71,13 @@ export default function CanvasFrame({ id, children }: { id: OpsiId; children: Re
 
       <div className={styles.opt}>
         <div className={styles.olabel}>
-          <span className={`${styles.oid} ${styles.oidActive}`}>{aktif.id}</span>
-          {aktif.label}
+          {OPSI_ID.includes(id) && <span className={`${styles.oid} ${styles.oidActive}`}>{id}</span>}
+          {judul}
         </div>
         <div className={styles.card} data-screen={id}>
           {children}
         </div>
       </div>
-
-      <p className={styles.next}>
-        Belum dibangun: layar Chatbot AI, Knowledge, Studio Gambar, Daftar Proyek dan Form Tapak Baru
-        (PRD §5.2–5.4, §5.5.0) — belum ada wireframe-nya.
-      </p>
     </section>
   );
 }

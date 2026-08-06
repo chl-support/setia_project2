@@ -1,0 +1,14 @@
+/* Kerangka layar bersidebar: sidebar kiri tetap + konten kanan (PRD §3). */
+
+.screen {
+  display: flex;
+  min-height: 800px;
+  color: var(--wf-ink);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}

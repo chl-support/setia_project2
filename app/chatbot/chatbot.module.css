@@ -1,0 +1,146 @@
+/* Chatbot AI — PRD §5.2. */
+
+.layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* — daftar riwayat obrolan di panel kiri-dalam — */
+.history {
+  width: 232px;
+  flex: none;
+  border-right: 1px solid var(--wf-rule-soft);
+  background: rgba(32, 30, 29, 0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+.historyHead {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--wf-rule-soft);
+}
+
+.newChat {
+  width: 100%;
+}
+
+.historyTitle {
+  padding: 14px 16px 6px;
+  font: 600 10.5px/1 var(--font-body, serif);
+  color: var(--wf-ink-55);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chat {
+  display: block;
+  padding: 9px 16px;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+.chatActive {
+  background: rgba(0, 136, 176, 0.1);
+  border-left-color: var(--wf-accent);
+}
+
+.chatTitle {
+  font: 400 12px/1.35 var(--font-body, serif);
+}
+
+.chatActive .chatTitle {
+  font-weight: 600;
+}
+
+.chatTime {
+  margin-top: 3px;
+  font: 400 10.5px/1 var(--font-body, serif);
+  color: var(--wf-ink-45);
+}
+
+/* — area percakapan — */
+.thread {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+}
+
+.rowUser {
+  justify-content: flex-end;
+}
+
+/* gelembung: user kanan, AI kiri */
+.bubble {
+  max-width: 62%;
+  border: 1px solid var(--wf-rule);
+  background: #fff;
+  padding: 11px 13px;
+  font: 400 12.5px/1.55 var(--font-body, serif);
+}
+
+.bubbleUser {
+  background: rgba(0, 136, 176, 0.08);
+  border-color: rgba(0, 136, 176, 0.35);
+}
+
+.time {
+  margin-top: 5px;
+  font: 400 10px/1 var(--font-body, serif);
+  color: var(--wf-ink-45);
+}
+
+/* — status "AI sedang mengetik…" — */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 11.5px/1 var(--font-body, serif);
+  color: var(--wf-ink-50);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(32, 30, 29, 0.35);
+}
+
+/* — kotak input — */
+.composer {
+  border-top: 1px solid var(--wf-rule-strong);
+  padding: 14px 26px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composerRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.input {
+  flex: 1;
+}

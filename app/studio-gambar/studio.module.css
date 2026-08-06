@@ -1,0 +1,108 @@
+/* Studio Gambar — PRD §5.4. */
+
+.form {
+  border: 1px solid var(--wf-rule);
+  background: #fff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.options {
+  display: flex;
+  gap: 26px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.generate {
+  margin-left: auto;
+}
+
+/* — carousel hasil — */
+.carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.slide {
+  width: 216px;
+  flex: none;
+  border: 1px solid var(--wf-rule);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* rasio 4:5 — kotak gambar mengikuti pilihan rasio di atas */
+.thumb {
+  aspect-ratio: 4 / 5;
+  border-bottom: 1px solid var(--wf-rule-soft);
+  background: var(--wf-map-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 10.5px/1.4 system-ui, sans-serif;
+  color: var(--wf-ink-40);
+  text-align: center;
+}
+
+/* keadaan memuat: kotak placeholder berkedip */
+.thumbLoading {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(32, 30, 29, 0.05),
+    rgba(32, 30, 29, 0.05) 8px,
+    rgba(32, 30, 29, 0.1) 8px,
+    rgba(32, 30, 29, 0.1) 16px
+  );
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbLoading {
+    animation: none;
+  }
+}
+
+.slideBody {
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.slideTitle {
+  font: 400 11.5px/1.4 var(--font-body, serif);
+  flex: 1;
+}
+
+.slideActions {
+  display: flex;
+  gap: 6px;
+}
+
+.slideBtn {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.counter {
+  font: 400 11px/1 var(--font-body, serif);
+  color: var(--wf-ink-50);
+}

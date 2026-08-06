@@ -1,16 +1,12 @@
 import Link from "next/link";
 import styles from "./Sidebar.module.css";
 
-/**
- * Lima item sidebar — DIKUNCI oleh PRD §4, jangan ditambah atau dikurangi.
- * `href` null berarti layarnya belum ada wireframe-nya; itemnya tetap tampil
- * (strukturnya dikunci) tapi belum bisa diklik.
- */
-const ITEM: { label: string; href: string | null }[] = [
+/** Lima item sidebar — DIKUNCI oleh PRD §4, jangan ditambah atau dikurangi. */
+const ITEM: { label: string; href: string }[] = [
   { label: "Dashboard", href: "/" },
-  { label: "Chatbot AI", href: null },
-  { label: "Knowledge", href: null },
-  { label: "Studio Gambar", href: null },
+  { label: "Chatbot AI", href: "/chatbot" },
+  { label: "Knowledge", href: "/knowledge" },
+  { label: "Studio Gambar", href: "/studio-gambar" },
   { label: "Analisa Lokasi", href: "/analisa-lokasi" },
 ];
 
@@ -26,29 +22,17 @@ export default function Sidebar({ aktif }: { aktif: string }) {
       </div>
 
       <nav className={styles.nav} aria-label="Navigasi utama">
-        {ITEM.map((it) => {
-          const kelas = `${styles.item} ${it.label === aktif ? styles.itemActive : ""}`;
-          const isi = (
-            <>
-              <div className={styles.icon} />
-              {it.label}
-            </>
-          );
-          return it.href ? (
-            <Link
-              key={it.label}
-              href={it.href}
-              className={kelas}
-              aria-current={it.label === aktif ? "page" : undefined}
-            >
-              {isi}
-            </Link>
-          ) : (
-            <div key={it.label} className={kelas}>
-              {isi}
-            </div>
-          );
-        })}
+        {ITEM.map((it) => (
+          <Link
+            key={it.label}
+            href={it.href}
+            className={`${styles.item} ${it.label === aktif ? styles.itemActive : ""}`}
+            aria-current={it.label === aktif ? "page" : undefined}
+          >
+            <div className={styles.icon} />
+            {it.label}
+          </Link>
+        ))}
       </nav>
 
       <div className={styles.foot}>5 item sidebar — dikunci oleh PRD §4</div>
